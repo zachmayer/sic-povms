@@ -1,6 +1,6 @@
 # Numerical SIC-POVM fiducials in 109 dimensions
 
-A SIC (symmetric informationally complete POVM) in dimension d is a set of d² unit vectors in ℂ^d with |⟨ψ_i|ψ_j⟩|² = 1/(d+1) for i ≠ j. Here each SIC is the Weyl–Heisenberg orbit of one fiducial ψ under X^a Z^b. Zauner conjectured in 1999 ([thesis](http://www.gerhardzauner.at/documents/gz-quantendesigns.pdf); [English](https://doi.org/10.1142/S0219749911006776)) that a SIC exists in every dimension.
+A SIC (symmetric informationally complete POVM) in dimension d is a set of d² unit vectors in ℂ^d with |⟨ψ_i|ψ_j⟩|² = 1/(d+1) for i ≠ j. Here each SIC is the Weyl–Heisenberg orbit of one fiducial ψ under X^a Z^b. Zauner conjectured in 1999 ([thesis](http://www.gerhardzauner.at/documents/gz-quantendesigns.pdf); [English](https://doi.org/10.1142/S0219749911006776)) that a SIC exists in every dimension. That is now proved: [Radchenko and Wheeler](https://hexagonmath.org/2610.00186v1) supplied the last step in October 2026, and [Ozols](https://github.com/marozols/SIC-existence) and [Yang](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000040&version=1) have each checked a full proof in Lean. The vectors still have to be computed.
 
 This repo gives numerical fiducials for every d from 197 to 300, and for d = 2208, 5779, 15128, 39604 and 57966. Together with the results through 196 of [Bengtsson and Grassl](https://arxiv.org/abs/2512.13201), this covers every d ≤ 300. A search of the cited literature found prior SICs in nine of the 104 dimensions in 197..300:
 
