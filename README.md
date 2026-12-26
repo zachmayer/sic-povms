@@ -2,12 +2,13 @@
 
 A SIC (symmetric informationally complete POVM) in dimension d is a set of d² unit vectors in ℂ^d with |⟨ψ_i|ψ_j⟩|² = 1/(d+1) for i ≠ j. Here each SIC is the Weyl–Heisenberg orbit of one fiducial ψ under X^a Z^b. Zauner conjectured in 1999 ([thesis](http://www.gerhardzauner.at/documents/gz-quantendesigns.pdf); [English](https://doi.org/10.1142/S0219749911006776)) that a SIC exists in every dimension. That is now proved: [Radchenko and Wheeler](https://hexagonmath.org/2610.00186v1) supplied the last step in October 2026, and [Ozols](https://github.com/marozols/SIC-existence) and [Yang](https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000040&version=1) have each checked a full proof in Lean. The vectors still have to be computed.
 
-This repo gives numerical fiducials for every d from 197 to 300, and for d = 2208, 5779, 15128, 39604 and 57966. Together with the results through 196 of [Bengtsson and Grassl](https://arxiv.org/abs/2512.13201), this covers every d ≤ 300. A search of the cited literature found prior SICs in nine of the 104 dimensions in 197..300:
+This repo gives numerical fiducials for every d from 197 to 300, and for d = 2208, 5779, 15128, 39604 and 57966. Together with the results through 196 of [Bengtsson and Grassl](https://arxiv.org/abs/2512.13201), this covers every d ≤ 300. We found prior reports of SICs in 12 of the 104 dimensions in 197..300.
 
 - In papers: 199, 228 and 259 ([Scott](https://arxiv.org/abs/1703.03993)), and 292 ([Bengtsson, Grassl and McConnell](https://arxiv.org/abs/2403.02872)).
-- In talks or surveys: 201 ([Grassl, 2021 slides](https://www.math.colostate.edu/~king/codex/slides/Grassl_2021_10_26.pdf), slide 21), and 204, 224, 255 and 288 ([Horodecki, Rudnicki and Życzkowski](https://arxiv.org/abs/2002.03233), crediting Grassl).
+- Grassl reported 201 in [2021](https://www.math.colostate.edu/~king/codex/slides/Grassl_2021_10_26.pdf) (slide 21) and 211, 247 and 271 at [Hadamard 2025](https://ticmeet.com/assets/archivos/d6f1d9b8-d39f-4888-925a-7eb81c4905cc/Grassl.pdf#page=28) (slide 26).
+- [Horodecki, Rudnicki and Życzkowski](https://arxiv.org/abs/2002.03233) credit Grassl with 204, 224, 255 and 288 in their survey.
 
-We found no prior published SIC in the other 95 dimensions. Unpublished work and unindexed data remain outside the search; orbit equivalence with earlier SICs has not been checked. Of the larger dimensions, SICs were known before in 2208, 5779 and 39604 (we found no posted 39604 fiducial); we found none in 15128 or 57966 ([literature status](RESULTS.md#literature-status)).
+We found no earlier reports in the other 92 dimensions. Unpublished work and unindexed data remain outside the search; orbit equivalence with earlier SICs has not been checked. Of the larger dimensions, SICs were known before in 2208, 5779 and 39604 (we found no posted 39604 fiducial); we found none in 15128 or 57966 ([literature status](RESULTS.md#literature-status)).
 
 There are 110 files in 109 dimensions: 109 standard-Zauner fiducials in `fiducials/` and one Fibonacci antiunitary fiducial in `fibonacci/`. These are numerical solutions, written to 150 digits in [Scott–Grassl's format](https://arxiv.org/abs/0910.5784), with unit norm and ψ_0 real and positive; a real or imaginary part below 1e-180 is written as 0. Each standard file is an eigenvector of Scott–Grassl's U_Z; [RESULTS.md](RESULTS.md) gives the eigenvalue.
 
@@ -58,7 +59,7 @@ uv run python/reconstruct_large.py "$work/export" --work "$work/reconstruction" 
 uv run python/refine_large.py "fiducial_${d}_stark.txt" --output "fiducials/fiducial_${d}.txt" --workers 8
 ```
 
-`LARGE_D_WORK` selects the work directory (default `large_d_work/d<d>`). Construction uses 2048 bits; if the integer-relation guard asks for more, append the bit count after the phase in both Julia commands and use a fresh work directory. Rerun the same commands to resume.
+`LARGE_D_WORK` selects the work directory (default `large_d_work/d<d>`). Construction defaults to 2048 bits. For [d = 57966](RESULTS.md#57966-run), append `2304` after the phase in both Julia commands. If the integer-relation guard asks for more bits, change both commands and use a fresh work directory. Rerun the same commands to resume.
 
 For the published Fibonacci file:
 
@@ -84,6 +85,6 @@ After rebuilding, require `git diff --exit-code fiducials/ fibonacci/`.
 ## To do
 
 - Rebuild d = 39604 with this repo's scripts on an 8-core machine with enough memory ([acceptance checks](RESULTS.md#39604-provenance)).
-- Rebuild d = 57966 on a second platform ([run](RESULTS.md#57966-run)).
+- Rebuild d = 57966 on a second platform ([run](RESULTS.md#57966-run)); first make `modal_rebuild.py` pass its 2304 bits.
 
 Public domain (CC0).

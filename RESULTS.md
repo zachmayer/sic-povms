@@ -9,6 +9,7 @@ Construction measurements for 89 of the 104 dimensions in 197..300, each built b
 - Of the other 89 algebraic files, only 206 and 214 were rerun with the final version; their double-precision seeds changed in the 17th digit and their refined files stayed byte-identical.
 - Refined 197 and 224 agreed byte for byte across Mac and Linux, despite double-precision seed differences.
 - The last column is the literature search in the README; blank means none found.
+- For the 15 dimensions outside this table, the U_Z eigenvalue is ω² for 197, 215 and 251. It is 1 for 198, 203, 207, 211, 223, 227, 239, 241, 243, 245, 249 and 253. We found a [prior report](README.md) only for 211.
 
 | d | form | q | h | U_Z eigenvalue | ran on | stark.jl (s) | peak RSS (GiB) | SIC published before |
 |---|---|---|---|---|---|---|---|---|
@@ -50,7 +51,7 @@ Construction measurements for 89 of the 104 dimensions in 197..300, each built b
 | 242 | ⟨3,-27,1⟩ | 1 | 1 | ω² | Mac | 283 | 8.4 |  |
 | 244 | ⟨5,-35,1⟩ | 1 | 2 | 1 | Mac | 320 | 5.3 |  |
 | 246 | ⟨1,-245,1⟩ | 9 | 18 | 1 | Modal | 8961 | 6.1 |  |
-| 247 | ⟨62,-124,1⟩ | 1 | 10 | 1 | Mac | 873 | 5.5 |  |
+| 247 | ⟨62,-124,1⟩ | 1 | 10 | 1 | Mac | 873 | 5.5 | talk or survey |
 | 248 | ⟨31,-37,1⟩ | 1 | 2 | 1 | Mac | 431 | 5.5 |  |
 | 250 | ⟨1,-249,1⟩ | 1 | 10 | 1 | Mac | 2496 | 10.1 |  |
 | 252 | ⟨1,-251,1⟩ | 1 | 16 | 1 | Modal | 41269 | 5.5 |  |
@@ -71,7 +72,7 @@ Construction measurements for 89 of the 104 dimensions in 197..300, each built b
 | 268 | ⟨1,-267,1⟩ | 1 | 16 | 1 | Modal | 44851 | 9.4 |  |
 | 269 | ⟨30,-90,1⟩ | 1 | 8 | ω² | Mac | 404 | 5.7 |  |
 | 270 | ⟨1,-269,1⟩ | 1 | 10 | 1 | Mac | 6476 | 7.4 |  |
-| 271 | ⟨17,-68,1⟩ | 1 | 4 | 1 | Mac | 375 | 5.5 |  |
+| 271 | ⟨17,-68,1⟩ | 1 | 4 | 1 | Mac | 375 | 5.5 | talk or survey |
 | 272 | ⟨1,-271,1⟩ | 1 | 12 | ω | Mac | 4310 | 7.0 |  |
 | 273 | ⟨1,-272,1⟩ | 3 | 36 | 1 | Modal | 38268 | 10.2 |  |
 | 274 | ⟨11,-55,1⟩ | 1 | 3 | 1 | Mac | 405 | 11.2 |  |
